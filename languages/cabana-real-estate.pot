@@ -1,0 +1,233 @@
+# Translation file for Cabana Real Estate Theme
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Cabana Real Estate 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-24 12:00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: functions.php
+msgid "Properties"
+msgstr "Properties"
+
+msgid "Property"
+msgstr "Property"
+
+msgid "Property Archives"
+msgstr "Property Archives"
+
+msgid "Developer"
+msgstr "Developer"
+
+msgid "Developers"
+msgstr "Developers"
+
+msgid "Developer Name"
+msgstr "Developer Name"
+
+#: template files
+msgid "Home"
+msgstr "Home"
+
+msgid "About"
+msgstr "About"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "View Properties"
+msgstr "View Properties"
+
+msgid "Contact Us"
+msgstr "Contact Us"
+
+msgid "Featured Properties"
+msgstr "Featured Properties"
+
+msgid "View All Properties"
+msgstr "View All Properties"
+
+msgid "Explore our most sought-after listings"
+msgstr "Explore our most sought-after listings"
+
+msgid "Find Your Dream Property"
+msgstr "Find Your Dream Property"
+
+msgid "Discover premium real estate opportunities in Dubai and beyond"
+msgstr "Discover premium real estate opportunities in Dubai and beyond"
+
+msgid "About Cabana Real Estate"
+msgstr "About Cabana Real Estate"
+
+msgid "Trusted Real Estate Partner in Dubai"
+msgstr "Trusted Real Estate Partner in Dubai"
+
+msgid "Learn More"
+msgstr "Learn More"
+
+msgid "Ready to Find Your Perfect Property?"
+msgstr "Ready to Find Your Perfect Property?"
+
+msgid "Our expert team is here to help you navigate the Dubai real estate market and find the perfect home or investment property."
+msgstr "Our expert team is here to help you navigate the Dubai real estate market and find the perfect home or investment property."
+
+msgid "Browse Properties"
+msgstr "Browse Properties"
+
+msgid "Get in Touch"
+msgstr "Get in Touch"
+
+msgid "Our Properties"
+msgstr "Our Properties"
+
+msgid "Filter by Developer:"
+msgstr "Filter by Developer:"
+
+msgid "All Developers"
+msgstr "All Developers"
+
+msgid "Property Type:"
+msgstr "Property Type:"
+
+msgid "All Types"
+msgstr "All Types"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "No properties found matching your criteria. Please try different filters."
+msgstr "No properties found matching your criteria. Please try different filters."
+
+msgid "View Details"
+msgstr "View Details"
+
+msgid "Can't Find What You're Looking For?"
+msgstr "Can't Find What You're Looking For?"
+
+msgid "Let our expert team help you find the perfect property. Contact us today!"
+msgstr "Let our expert team help you find the perfect property. Contact us today!"
+
+msgid "Property Details"
+msgstr "Property Details"
+
+msgid "Price"
+msgstr "Price"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Bedrooms"
+msgstr "Bedrooms"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Related Properties"
+msgstr "Related Properties"
+
+msgid "Interested in This Property?"
+msgstr "Interested in This Property?"
+
+msgid "Your Name"
+msgstr "Your Name"
+
+msgid "Email Address"
+msgstr "Email Address"
+
+msgid "Phone Number"
+msgstr "Phone Number"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Send Inquiry"
+msgstr "Send Inquiry"
+
+msgid "Call for Price"
+msgstr "Call for Price"
+
+msgid "Send us a Message"
+msgstr "Send us a Message"
+
+msgid "Full Name"
+msgstr "Full Name"
+
+msgid "Subject"
+msgstr "Subject"
+
+msgid "Send Message"
+msgstr "Send Message"
+
+msgid "Contact Information"
+msgstr "Contact Information"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Business Hours"
+msgstr "Business Hours"
+
+msgid "Follow Us"
+msgstr "Follow Us"
+
+msgid "Find Us on the Map"
+msgstr "Find Us on the Map"
+
+msgid "Mission & Vision"
+msgstr "Mission & Vision"
+
+msgid "Our Mission"
+msgstr "Our Mission"
+
+msgid "Our Vision"
+msgstr "Our Vision"
+
+msgid "Why Choose Cabana?"
+msgstr "Why Choose Cabana?"
+
+msgid "Expert Knowledge"
+msgstr "Expert Knowledge"
+
+msgid "Wide Portfolio"
+msgstr "Wide Portfolio"
+
+msgid "Professional Team"
+msgstr "Professional Team"
+
+msgid "24/7 Support"
+msgstr "24/7 Support"
+
+msgid "Our Team"
+msgstr "Our Team"
+
+msgid "Apartment"
+msgstr "Apartment"
+
+msgid "Villa"
+msgstr "Villa"
+
+msgid "Townhouse"
+msgstr "Townhouse"
+
+msgid "Penthouse"
+msgstr "Penthouse"
+
+msgid "Studio"
+msgstr "Studio"
+
+msgid "Land"
+msgstr "Land"
+
