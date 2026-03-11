@@ -128,12 +128,23 @@ get_header();
                             <?php
                             $developer = cabana_get_property_developer($property_id);
                             if ($developer) :
+                                $developer_url = get_term_link($developer, 'developer');
+                                $qr_id         = get_post_meta($property_id, '_property_qr_code', true);
+                                $qr_url        = $qr_id ? wp_get_attachment_image_url((int) $qr_id, 'full') : '';
                                 ?>
-                                <div style="margin: 1.5rem 0;">
-                                    <p style="font-size: 0.9rem; color: var(--text-color); margin-bottom: 0.5rem;"><?php _e('Developer', 'cabana-real-estate'); ?></p>
-                                    <a href="<?php echo esc_url(get_term_link($developer, 'developer')); ?>" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color);">
-                                        <?php echo esc_html($developer->name); ?>
-                                    </a>
+                                <div style="margin: 1.5rem 0; display: flex; align-items: center; gap: 0.75rem; justify-content: space-between;">
+                                    <div>
+                                        <p style="font-size: 0.9rem; color: var(--text-color); margin-bottom: 0.5rem;"><?php _e('Developer', 'cabana-real-estate'); ?></p>
+                                        <a href="<?php echo esc_url($developer_url); ?>" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color);">
+                                            <?php echo esc_html($developer->name); ?>
+                                        </a>
+                                    </div>
+                                    <?php if ($qr_url) : ?>
+                                        <img src="<?php echo esc_url($qr_url); ?>"
+                                             alt="<?php echo esc_attr(sprintf(__('Permit QR code for %s', 'cabana-real-estate'), $developer->name)); ?>"
+                                             width="38" height="38"
+                                             style="width:100px;height:100px;flex-shrink:0;border-radius:4px;">
+                                    <?php endif; ?>
                                 </div>
                             <?php endif; ?>
 
@@ -146,39 +157,11 @@ get_header();
                             </div>
                         </div>
 
-                        <!-- Sidebar: Inquiry Form -->
+                        <!-- Sidebar: Contact Form 7 -->
                         <div>
                             <div class="sidebar" style="position: sticky; top: 100px;">
                                 <h3 style="margin-bottom: 1.5rem;"><?php _e('Interested in This Property?', 'cabana-real-estate'); ?></h3>
-                                <form id="property-inquiry-form" method="POST" class="property-inquiry">
-                                    <?php wp_nonce_field('property_inquiry_nonce', 'security'); ?>
-                                    <input type="hidden" name="property_id" value="<?php echo esc_attr($property_id); ?>">
-                                    <input type="hidden" name="property_title" value="<?php echo esc_attr(get_the_title($property_id)); ?>">
-
-                                    <div class="form-group">
-                                        <label for="inquiry_name"><?php _e('Your Name', 'cabana-real-estate'); ?> *</label>
-                                        <input type="text" id="inquiry_name" name="inquiry_name" required>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="inquiry_email"><?php _e('Email Address', 'cabana-real-estate'); ?> *</label>
-                                        <input type="email" id="inquiry_email" name="inquiry_email" required>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="inquiry_phone"><?php _e('Phone Number', 'cabana-real-estate'); ?> *</label>
-                                        <input type="tel" id="inquiry_phone" name="inquiry_phone" required>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="inquiry_message"><?php _e('Message', 'cabana-real-estate'); ?></label>
-                                        <textarea id="inquiry_message" name="inquiry_message" placeholder="<?php _e('Tell us more about your interest...', 'cabana-real-estate'); ?>"></textarea>
-                                    </div>
-
-                                    <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                        <?php _e('Send Inquiry', 'cabana-real-estate'); ?>
-                                    </button>
-                                </form>
+                                <?php echo do_shortcode('[contact-form-7 id="a68398d" title="Contact form 3"]'); ?>
 
                                 <!-- Contact Information -->
                                 <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
@@ -186,15 +169,16 @@ get_header();
                                     <ul style="list-style: none; margin-top: 1rem;">
                                         <li style="margin-bottom: 0.75rem;">
                                             <i class="fas fa-phone" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
-                                            <a href="tel:+971123456789">+971 (0) 1 234 5678</a>
+                                            <a href="tel:+971585507715">+971 58 550 7715</a>
                                         </li>
                                         <li style="margin-bottom: 0.75rem;">
                                             <i class="fas fa-envelope" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
-                                            <a href="mailto:info@cabana.ae">info@cabana.ae</a>
+                                            <a href="mailto:info@cabana.ae">info@cabanarealestates.com</a>
                                         </li>
                                         <li>
                                             <i class="fas fa-map-marker-alt" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
-                                            <span><?php _e('Dubai, UAE', 'cabana-real-estate'); ?></span>
+                                            <span><?php _e('Office #14, Floor 39, The One Tower,
+Sheikh Zayed Road, Dubai, UAE', 'cabana-real-estate'); ?></span>
                                         </li>
                                     </ul>
                                 </div>

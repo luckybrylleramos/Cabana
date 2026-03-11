@@ -45,7 +45,8 @@
                     <ul>
                         <li>
                             <i class="fas fa-map-marker-alt"></i>
-                            <span><?php _e('Dubai, UAE', 'cabana-real-estate'); ?></span>
+                            <span><?php _e('Office #14, Floor 39, The One Tower,
+Sheikh Zayed Road, Dubai, UAE', 'cabana-real-estate'); ?></span>
                         </li>
                         <li>
                             <i class="fas fa-phone"></i>
@@ -69,6 +70,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating Call Button -->
+    <a href="tel:+971585507715" class="floating-call-btn" aria-label="<?php esc_attr_e('Talk to an Agent', 'cabana-real-estate'); ?>">
+        <i class="fas fa-phone"></i>
+        <span><?php _e('Talk to an Agent', 'cabana-real-estate'); ?></span>
+    </a>
 
     <?php wp_footer(); ?>
 </body>

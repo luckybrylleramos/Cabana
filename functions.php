@@ -447,6 +447,15 @@ function cabana_add_property_metaboxes() {
         'side',
         'default'
     );
+
+    add_meta_box(
+        'property_qr_code',
+        __('Permit QR Code', 'cabana-real-estate'),
+        'cabana_property_qr_code_callback',
+        'properties',
+        'side',
+        'default'
+    );
 }
 add_action('add_meta_boxes', 'cabana_add_property_metaboxes');
 
@@ -606,6 +615,57 @@ function cabana_property_developer_callback($post) {
 }
 
 /**
+ * Property QR Code meta box callback
+ */
+function cabana_property_qr_code_callback($post) {
+    wp_nonce_field('cabana_property_qr_code_nonce', 'cabana_property_qr_code_nonce');
+
+    $qr_id  = get_post_meta($post->ID, '_property_qr_code', true);
+    $qr_url = $qr_id ? wp_get_attachment_image_url($qr_id, 'full') : '';
+    ?>
+    <div class="cabana-qr-box">
+        <div id="cabana-qr-preview" style="margin-bottom:8px;">
+            <?php if ($qr_url) : ?>
+                <img src="<?php echo esc_url($qr_url); ?>" style="max-width:80px;height:80px;object-fit:contain;display:block;" id="cabana-qr-img">
+            <?php else : ?>
+                <img src="" style="max-width:80px;height:80px;object-fit:contain;display:<?php echo $qr_url ? 'block' : 'none'; ?>;" id="cabana-qr-img">
+            <?php endif; ?>
+        </div>
+        <input type="hidden" id="_property_qr_code" name="_property_qr_code" value="<?php echo esc_attr($qr_id); ?>">
+        <button type="button" class="button" id="cabana-upload-qr"><?php _e('Upload / Change Permit QR Code', 'cabana-real-estate'); ?></button>
+        <?php if ($qr_id) : ?>
+            <button type="button" class="button" id="cabana-remove-qr" style="margin-top:4px;"><?php _e('Remove Permit QR Code', 'cabana-real-estate'); ?></button>
+        <?php else : ?>
+            <button type="button" class="button" id="cabana-remove-qr" style="margin-top:4px;display:none;"><?php _e('Remove Permit QR Code', 'cabana-real-estate'); ?></button>
+        <?php endif; ?>
+    </div>
+    <script>
+    (function($){
+        var frame;
+        $('#cabana-upload-qr').on('click', function(e){
+            e.preventDefault();
+            if (frame) { frame.open(); return; }
+            frame = wp.media({ title: '<?php esc_js(_e('Select QR Code Image', 'cabana-real-estate')); ?>', button: { text: '<?php esc_js(_e('Use this image', 'cabana-real-estate')); ?>' }, multiple: false });
+            frame.on('select', function(){
+                var attachment = frame.state().get('selection').first().toJSON();
+                $('#_property_qr_code').val(attachment.id);
+                $('#cabana-qr-img').attr('src', attachment.url).show();
+                $('#cabana-remove-qr').show();
+            });
+            frame.open();
+        });
+        $('#cabana-remove-qr').on('click', function(e){
+            e.preventDefault();
+            $('#_property_qr_code').val('');
+            $('#cabana-qr-img').attr('src','').hide();
+            $(this).hide();
+        });
+    })(jQuery);
+    </script>
+    <?php
+}
+
+/**
  * Save property meta data
  */
 function cabana_save_property_meta($post_id) {
@@ -661,6 +721,16 @@ function cabana_save_property_meta($post_id) {
             wp_set_post_terms($post_id, array($term_id), 'developer');
         } else {
             wp_set_post_terms($post_id, array(), 'developer');
+        }
+    }
+
+    // Save QR code
+    if (isset($_POST['cabana_property_qr_code_nonce']) && wp_verify_nonce($_POST['cabana_property_qr_code_nonce'], 'cabana_property_qr_code_nonce')) {
+        $qr_id = isset($_POST['_property_qr_code']) ? absint($_POST['_property_qr_code']) : 0;
+        if ($qr_id) {
+            update_post_meta($post_id, '_property_qr_code', $qr_id);
+        } else {
+            delete_post_meta($post_id, '_property_qr_code');
         }
     }
 }
@@ -849,5 +919,260 @@ if (!get_option('cabana_rewrite_rules_set')) {
     flush_rewrite_rules();
     update_option('cabana_rewrite_rules_set', true);
 }
+
+/* ==========================================================================
+   SEO META TAGS
+   Outputs <title>, meta description, Open Graph, and Twitter Card tags
+   for every page type.  Hooked into wp_head (priority 1) so it fires
+   before the theme's own wp_head() call outputs anything.
+   ========================================================================== */
+
+/**
+ * Build and return the SEO data array for the current page.
+ *
+ * @return array {
+ *   string $title        Page title (≤ 60 chars)
+ *   string $description  Meta description (≤ 160 chars)
+ *   string $og_type      Open Graph type
+ *   string $og_url       Canonical URL
+ *   string $og_image     Absolute URL of representative image
+ * }
+ */
+function cabana_get_seo_data() {
+    $site_name    = 'Cabana Real Estate';
+    $default_img  = get_template_directory_uri() . '/images/og-default.jpg';
+    $home_url     = home_url('/');
+
+    /* ---------- Single Property ---------- */
+    if (is_singular('properties')) {
+        $id        = get_the_ID();
+        $raw_title = get_the_title($id);
+        $location  = get_post_meta($id, '_property_location', true);
+        $prop_type = get_post_meta($id, '_property_type', true);
+        $price_raw = get_post_meta($id, '_property_price', true);
+        $dev_term  = cabana_get_property_developer($id);
+        $dev_name  = ($dev_term && !is_wp_error($dev_term)) ? $dev_term->name : '';
+
+        // Format price
+        $price_str = '';
+        if ($price_raw) {
+            $num = floatval($price_raw);
+            if ($num >= 1000000) {
+                $price_str = 'AED ' . rtrim(rtrim(number_format($num / 1000000, 2), '0'), '.') . 'M';
+            } elseif ($num >= 1000) {
+                $price_str = 'AED ' . rtrim(rtrim(number_format($num / 1000, 2), '0'), '.') . 'K';
+            } else {
+                $price_str = 'AED ' . number_format($num);
+            }
+        }
+
+        // Build title: "Property Name in Location | Cabana Real Estate" (≤60)
+        $type_label = $prop_type ? ucfirst($prop_type) : 'Property';
+        if ($location) {
+            $title_candidate = $raw_title . ' in ' . $location . ' | ' . $site_name;
+        } else {
+            $title_candidate = $raw_title . ' | ' . $site_name;
+        }
+        if (mb_strlen($title_candidate) > 60) {
+            // Shorter version
+            $title_candidate = $type_label . ' in ' . ($location ?: 'Dubai') . ' | ' . $site_name;
+        }
+        if (mb_strlen($title_candidate) > 60) {
+            $title_candidate = mb_substr($title_candidate, 0, 57) . '...';
+        }
+
+        // Build description (≤160)
+        $desc_parts = array();
+        $desc_parts[] = 'Discover ' . ($prop_type ? 'this ' . $prop_type : 'this property');
+        if ($location) {
+            $desc_parts[] = 'in ' . $location . ', Dubai';
+        }
+        if ($price_str) {
+            $desc_parts[] = 'from ' . $price_str;
+        }
+        if ($dev_name) {
+            $desc_parts[] = 'by ' . $dev_name;
+        }
+        $desc_parts[] = 'Expert guidance from Cabana Real Estate – RERA ID 28539.';
+        $description  = implode(' ', $desc_parts);
+        if (mb_strlen($description) > 160) {
+            $description = mb_substr($description, 0, 157) . '...';
+        }
+
+        // OG image
+        $og_image = has_post_thumbnail($id)
+            ? get_the_post_thumbnail_url($id, 'large')
+            : $default_img;
+
+        return array(
+            'title'       => $title_candidate,
+            'description' => $description,
+            'og_type'     => 'article',
+            'og_url'      => get_permalink($id),
+            'og_image'    => $og_image,
+        );
+    }
+
+    /* ---------- Properties Archive / Properties Page ---------- */
+    if (is_post_type_archive('properties') || is_page_template('page-templates/template-properties.php')) {
+        return array(
+            'title'       => 'Properties for Sale in Dubai | Cabana Real Estate',
+            'description' => 'Browse our full collection of Dubai properties for sale. Apartments, villas, townhouses & off-plan investments. Find your perfect home with Cabana Real Estate.',
+            'og_type'     => 'website',
+            'og_url'      => get_post_type_archive_link('properties') ?: $home_url . 'properties/',
+            'og_image'    => $default_img,
+        );
+    }
+
+    /* ---------- Front Page / Home ---------- */
+    if (is_front_page() || is_home()) {
+        return array(
+            'title'       => 'Dubai Real Estate | Cabana Real Estate',
+            'description' => 'Cabana Real Estate – RERA-registered Dubai property advisors. Buy, sell & rent apartments, villas & off-plan properties across Dubai, UAE. ID: 28539.',
+            'og_type'     => 'website',
+            'og_url'      => $home_url,
+            'og_image'    => $default_img,
+        );
+    }
+
+    /* ---------- About Page ---------- */
+    if (is_page_template('page-templates/template-about.php') || (is_page() && 'about' === get_post_field('post_name', get_the_ID()))) {
+        return array(
+            'title'       => 'About Us | Cabana Real Estate Dubai',
+            'description' => 'Learn about Cabana Real Estate – a RERA-registered Dubai property advisory firm (ID: 28539) specialising in buying, selling & renting properties across UAE.',
+            'og_type'     => 'website',
+            'og_url'      => get_permalink(),
+            'og_image'    => $default_img,
+        );
+    }
+
+    /* ---------- Contact Page ---------- */
+    if (is_page_template('page-templates/template-contact.php') || (is_page() && 'contact' === get_post_field('post_name', get_the_ID()))) {
+        return array(
+            'title'       => 'Contact Us | Cabana Real Estate Dubai',
+            'description' => 'Get in touch with Cabana Real Estate. Visit us at The One Tower, Sheikh Zayed Road, Dubai, or send us a message. We\'re here to help you invest in Dubai property.',
+            'og_type'     => 'website',
+            'og_url'      => get_permalink(),
+            'og_image'    => $default_img,
+        );
+    }
+
+    /* ---------- Generic Page ---------- */
+    if (is_page()) {
+        $page_title = get_the_title();
+        $title      = mb_strlen($page_title . ' | ' . $site_name) <= 60
+            ? $page_title . ' | ' . $site_name
+            : mb_substr($page_title, 0, 60 - mb_strlen(' | ' . $site_name)) . ' | ' . $site_name;
+
+        $raw_desc = wp_strip_all_tags(get_the_excerpt() ?: get_post_field('post_content', get_the_ID()));
+        $raw_desc = wp_trim_words($raw_desc, 30, '');
+        $description = $raw_desc ?: 'Cabana Real Estate – your trusted Dubai property advisors. Explore properties for sale & rent across the UAE.';
+        if (mb_strlen($description) > 160) {
+            $description = mb_substr($description, 0, 157) . '...';
+        }
+
+        $og_image = has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'large') : $default_img;
+
+        return array(
+            'title'       => $title,
+            'description' => $description,
+            'og_type'     => 'website',
+            'og_url'      => get_permalink(),
+            'og_image'    => $og_image,
+        );
+    }
+
+    /* ---------- Fallback ---------- */
+    return array(
+        'title'       => get_bloginfo('name') . ' | Dubai Real Estate',
+        'description' => 'Cabana Real Estate – RERA-registered property advisors in Dubai, UAE. Find premium apartments, villas & off-plan investments.',
+        'og_type'     => 'website',
+        'og_url'      => $home_url,
+        'og_image'    => $default_img,
+    );
+}
+
+/**
+ * Output all SEO <meta> tags into <head>.
+ * Hooked at priority 1 so our tags appear before wp_head() dumps other scripts.
+ */
+function cabana_output_seo_meta() {
+    // Skip if Yoast SEO, RankMath, or All-in-One SEO is active (they handle this themselves)
+    if (
+        defined('WPSEO_VERSION') ||
+        class_exists('RankMath') ||
+        class_exists('AIOSEO\Plugin\Common\Core\RuntimeEnvironment')
+    ) {
+        return;
+    }
+
+    $seo       = cabana_get_seo_data();
+    $site_name = 'Cabana Real Estate';
+    $title     = esc_attr($seo['title']);
+    $desc      = esc_attr($seo['description']);
+    $og_type   = esc_attr($seo['og_type']);
+    $og_url    = esc_url($seo['og_url']);
+    $og_image  = esc_url($seo['og_image']);
+
+    // Remove the default <meta name="description"> added by WordPress / other hooks
+    remove_action('wp_head', 'wp_generator');
+
+    echo "\n<!-- Cabana SEO Meta Tags -->\n";
+
+    // ── Title tag (wp_head handles this via add_theme_support('title-tag'),
+    //    but we add a canonical <title> fallback for safety) ──
+    // Note: WordPress already outputs <title> via wp_title / title-tag support,
+    // so we use a filter to set it correctly instead of echoing a second tag.
+
+    // ── Meta Description ──
+    echo '<meta name="description" content="' . $desc . '">' . "\n";
+
+    // ── Canonical URL ──
+    echo '<link rel="canonical" href="' . $og_url . '">' . "\n";
+
+    // ── Open Graph ──
+    echo '<meta property="og:type"        content="' . $og_type   . '">' . "\n";
+    echo '<meta property="og:title"       content="' . $title      . '">' . "\n";
+    echo '<meta property="og:description" content="' . $desc       . '">' . "\n";
+    echo '<meta property="og:url"         content="' . $og_url     . '">' . "\n";
+    echo '<meta property="og:image"       content="' . $og_image   . '">' . "\n";
+    echo '<meta property="og:site_name"   content="' . esc_attr($site_name) . '">' . "\n";
+    echo '<meta property="og:locale"      content="en_US">' . "\n";
+
+    // ── Twitter Card ──
+    echo '<meta name="twitter:card"        content="summary_large_image">' . "\n";
+    echo '<meta name="twitter:title"       content="' . $title    . '">' . "\n";
+    echo '<meta name="twitter:description" content="' . $desc     . '">' . "\n";
+    echo '<meta name="twitter:image"       content="' . $og_image . '">' . "\n";
+
+    echo "<!-- /Cabana SEO Meta Tags -->\n\n";
+}
+add_action('wp_head', 'cabana_output_seo_meta', 1);
+
+/**
+ * Filter the document <title> tag so it uses our SEO-optimised title.
+ * This overrides the default "Site Title – Page Name" format.
+ */
+function cabana_filter_document_title($title_parts) {
+    // Skip if a known SEO plugin is active
+    if (
+        defined('WPSEO_VERSION') ||
+        class_exists('RankMath') ||
+        class_exists('AIOSEO\Plugin\Common\Core\RuntimeEnvironment')
+    ) {
+        return $title_parts;
+    }
+
+    $seo = cabana_get_seo_data();
+
+    // Replace the entire title with our optimised version
+    $title_parts['title'] = $seo['title'];
+
+    // Remove tagline / site parts so WordPress doesn't duplicate them
+    unset($title_parts['tagline'], $title_parts['site']);
+
+    return $title_parts;
+}
+add_filter('document_title_parts', 'cabana_filter_document_title', 10, 1);
 
 
