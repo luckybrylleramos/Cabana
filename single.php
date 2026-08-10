@@ -107,7 +107,7 @@ get_header();
 
                             <!-- Key Details -->
                             <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
-                                <h3 style="margin-bottom: 1rem;"><?php _e('Property Details', 'cabana-real-estate'); ?></h3>
+                                <h3 style="margin-bottom: 1rem; text-align:center;"><?php _e('Property Details', 'cabana-real-estate'); ?></h3>
                                 <div class="property-details" style="margin-bottom: 0; border-bottom: none;">
                                     <div class="property-detail">
                                         <div class="property-detail-label"><?php _e('Type', 'cabana-real-estate'); ?></div>
@@ -135,9 +135,9 @@ get_header();
                                 <div style="margin: 1.5rem 0; display: flex; align-items: center; gap: 0.75rem; justify-content: space-between;">
                                     <div>
                                         <p style="font-size: 0.9rem; color: var(--text-color); margin-bottom: 0.5rem;"><?php _e('Developer', 'cabana-real-estate'); ?></p>
-                                        <a href="<?php echo esc_url($developer_url); ?>" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color);">
+                                        <p href="<?php echo esc_url($developer_url); ?>" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color);">
                                             <?php echo esc_html($developer->name); ?>
-                                        </a>
+                                        </p>
                                     </div>
                                     <?php if ($qr_url) : ?>
                                         <img src="<?php echo esc_url($qr_url); ?>"
@@ -161,10 +161,10 @@ get_header();
                         <div>
                             <div class="sidebar" style="position: sticky; top: 100px;">
                                 <h3 style="margin-bottom: 1.5rem;"><?php _e('Interested in This Property?', 'cabana-real-estate'); ?></h3>
-                                <?php echo do_shortcode('[contact-form-7 id="a68398d" title="Contact form 3"]'); ?>
+                                <?php echo do_shortcode('[contact-form-7 id="0aa6cd2" title="Property Form"]'); ?>
 
                                 <!-- Contact Information -->
-                                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                                <div style="margin-top: 2rem; padding-top: 2rem; border: none; border-top: 1px solid var(--border-color);">
                                     <h4><?php _e('Contact Us', 'cabana-real-estate'); ?></h4>
                                     <ul style="list-style: none; margin-top: 1rem;">
                                         <li style="margin-bottom: 0.75rem;">
@@ -177,8 +177,9 @@ get_header();
                                         </li>
                                         <li>
                                             <i class="fas fa-map-marker-alt" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
-                                            <span><?php _e('Office #14, Floor 39, The One Tower,
-Sheikh Zayed Road, Dubai, UAE', 'cabana-real-estate'); ?></span>
+                                            <span><?php _e('Office No. 33 - Penthouse, Latifa Tower,
+Sheikh Zayed Road, Trade Center First,
+Dubai, United Arab Emirates', 'cabana-real-estate'); ?></span>
                                         </li>
                                     </ul>
                                 </div>
@@ -188,7 +189,7 @@ Sheikh Zayed Road, Dubai, UAE', 'cabana-real-estate'); ?></span>
 
                     <!-- Property Gallery -->
                     <?php if (!empty($gallery)) : ?>
-                        <section style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                        <section style="margin-top: 4rem; padding-top: 2rem; border: none; border-top: 2px solid var(--border-color);">
                             <h2><?php _e('Property Gallery', 'cabana-real-estate'); ?></h2>
                             <div class="property-gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
                                 <?php foreach ($gallery as $image_id) : ?>
@@ -207,7 +208,7 @@ Sheikh Zayed Road, Dubai, UAE', 'cabana-real-estate'); ?></span>
                     <?php endif; ?>
 
                     <!-- Related Properties -->
-                    <section style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                    <section style="margin-top: 4rem; padding-top: 2rem; border: none; border-top: 2px solid var(--border-color);">
                         <h2><?php _e('Related Properties', 'cabana-real-estate'); ?></h2>
                         <div class="grid grid-3" style="margin-top: 2rem;">
                             <?php

@@ -40,7 +40,7 @@ get_header();
                         <i class="fa fa-location-dot"></i>
                     </div>
                     <h4><?php _e('Address', 'cabana-real-estate'); ?></h4>
-                    <p>Office #14, Floor 39, The One Tower,<br>Sheikh Zayed Road, Dubai, UAE</p>
+                    <p>Office No. 33 - Penthouse, Latifa Tower,<br>Sheikh Zayed Road, Trade Center First,<br>Dubai, United Arab Emirates</p>
                 </div>
 
                 <div class="contact-info-card">
@@ -57,17 +57,17 @@ get_header();
                     </div>
                     <h4><?php _e('Call Now', 'cabana-real-estate'); ?></h4>
                     <p>
-                        <span class="contact-call-label"><?php _e('Phone', 'cabana-real-estate'); ?></span>
+                        <span class="contact-call-label"><?php _e('Tel', 'cabana-real-estate'); ?></span>
                         <a href="tel:+97143812024">(04) 381 2024</a>
                     </p>
                     <p>
                         <span class="contact-call-label"><?php _e('Mobile', 'cabana-real-estate'); ?></span>
-                        <a href="tel:+971585818404">+971 58 581 8404</a>
+                        <a href="tel:+971585507715">+971 58 550 7715</a>
                     </p>
-                    <p>
+                    <!--<p>
                         <span class="contact-call-label"><?php _e('Phone', 'cabana-real-estate'); ?></span>
                         <a href="tel:+447833349789">+44 7833 349789</a>
-                    </p>
+                    </p>-->
                 </div>
 
             </div>
@@ -85,7 +85,7 @@ get_header();
                     <h2><?php _e('How Can We Help You?', 'cabana-real-estate'); ?></h2>
                     <p class="contact-form-intro"><?php _e('Fill in the form below and one of our property experts will be in touch with you very soon.', 'cabana-real-estate'); ?></p>
                     <div class="contact-cf7">
-                        <?php echo do_shortcode('[contact-form-7 id="358ef27" title="Contact form 2"]'); ?>
+                        <?php echo do_shortcode('[contact-form-7 id="fbc4b8b" title="Contact Page"]'); ?>
                     </div>
                 </div>
 
@@ -93,8 +93,8 @@ get_header();
                 <div class="contact-map-wrap">
                     <span class="section-label"><?php _e('Find Us', 'cabana-real-estate'); ?></span>
                     <h2><?php _e('Our Location', 'cabana-real-estate'); ?></h2>
-                    <p class="contact-map-address"><i class="fa fa-location-dot"></i> Office #14, Floor 39, The One
-                        Tower, Sheikh Zayed Road, Dubai, UAE</p>
+                    <p class="contact-map-address"><i class="fa fa-location-dot"></i> Office No. 33 - Penthouse, Latifa
+                        Tower, Sheikh Zayed Road, Trade Center First, Dubai, United Arab Emirates</p>
                     <div class="contact-map-embed">
                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4285.746925030474!2d55.17132707592753!3d25.10146603557055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b0cebc998c3%3A0x82032c5f95d51280!2sCabana%20Real%20Estate!5e1!3m2!1sen!2sae!4v1772711325086!5m2!1sen!2sae"
                                 width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"

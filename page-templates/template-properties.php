@@ -11,7 +11,7 @@ get_header();
 
 <main id="main-content" class="main-content page-properties">
     <!-- Page Hero -->
-    <section class="hero" style="background-image: url('<?php echo esc_url(CABANA_THEME_URI); ?>/images/properties-hero-bg.jpg');">
+    <section class="hero" style="background-image: url('/wp-content/uploads/2026/03/hero-image.jpg');">
         <div class="hero-content">
             <h1><?php the_title(); ?></h1>
             <p><?php _e('Explore our premium collection of real estate listings', 'cabana-real-estate'); ?></p>

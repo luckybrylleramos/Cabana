@@ -333,6 +333,95 @@
 
         animate();
     }
+/**
+     * Cookie Consent Banner
+     */
+    function initCookieBanner() {
+        const banner      = document.getElementById('cabana-cookie-banner');
+        const btnAcceptAll  = document.getElementById('cookie-accept-all');
+        const btnRejectAll  = document.getElementById('cookie-reject-all');
+        const btnSavePrefs  = document.getElementById('cookie-save-prefs');
+        const chkAnalytics  = document.getElementById('consent-analytics');
+        const chkAds        = document.getElementById('consent-ads');
+
+        if (!banner) return;
+
+        const COOKIE_NAME    = 'cabana_cookie_consent';
+        const COOKIE_EXPIRY  = 180; // days
+
+        /* ── Helpers ── */
+        function setCookie(name, value, days) {
+            const expires = new Date(Date.now() + days * 864e5).toUTCString();
+            document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/; SameSite=Lax';
+        }
+
+        function getCookie(name) {
+            return (document.cookie.match('(?:^|;)\\s*' + name + '=([^;]*)') || [])[1];
+        }
+
+        function hideBanner() {
+            banner.classList.remove('cookie-visible');
+            // Remove from DOM after animation
+            setTimeout(function () { banner.style.display = 'none'; }, 500);
+        }
+
+        function saveConsent(analytics, ads) {
+            const consent = JSON.stringify({ analytics: analytics, ads: ads, ts: Date.now() });
+            setCookie(COOKIE_NAME, consent, COOKIE_EXPIRY);
+            // Notify GTM of the user's choice
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'analytics_storage':  analytics ? 'granted' : 'denied',
+                    'ad_storage':         ads       ? 'granted' : 'denied',
+                    'ad_user_data':       ads       ? 'granted' : 'denied',
+                    'ad_personalization': ads       ? 'granted' : 'denied'
+                });
+            }
+
+            hideBanner();
+        }
+
+        /* ── Check if already consented ── */
+        if (getCookie(COOKIE_NAME)) {
+            // Already decided — keep banner hidden
+            banner.style.display = 'none';
+            return;
+        }
+
+        /* ── Auto-check analytics & marketing by default ── */
+        if (chkAnalytics) chkAnalytics.checked = true;
+        if (chkAds)       chkAds.checked       = true;
+
+        /* ── Show banner with slight delay for polish ── */
+        setTimeout(function () {
+            banner.classList.add('cookie-visible');
+        }, 800);
+
+        /* ── Button handlers ── */
+        if (btnAcceptAll) {
+            btnAcceptAll.addEventListener('click', function () {
+                if (chkAnalytics) chkAnalytics.checked = true;
+                if (chkAds)       chkAds.checked       = true;
+                saveConsent(true, true);
+            });
+        }
+
+        if (btnRejectAll) {
+            btnRejectAll.addEventListener('click', function () {
+                if (chkAnalytics) chkAnalytics.checked = false;
+                if (chkAds)       chkAds.checked       = false;
+                saveConsent(false, false);
+            });
+        }
+
+        if (btnSavePrefs) {
+            btnSavePrefs.addEventListener('click', function () {
+                const analytics = chkAnalytics ? chkAnalytics.checked : false;
+                const ads       = chkAds       ? chkAds.checked       : false;
+                saveConsent(analytics, ads);
+            });
+        }
+    }
 
     /**
      * Initialize all functions on document ready
@@ -345,6 +434,7 @@
         highlightCurrentMenuItems();
         initLazyLoad();
         initPartnersCarousel();
+        initCookieBanner();
     });
 
 })(jQuery);

@@ -1050,7 +1050,7 @@ function cabana_get_seo_data() {
     if (is_page_template('page-templates/template-contact.php') || (is_page() && 'contact' === get_post_field('post_name', get_the_ID()))) {
         return array(
             'title'       => 'Contact Us | Cabana Real Estate Dubai',
-            'description' => 'Get in touch with Cabana Real Estate. Visit us at The One Tower, Sheikh Zayed Road, Dubai, or send us a message. We\'re here to help you invest in Dubai property.',
+            'description' => 'Get in touch with Cabana Real Estate. Visit us at Latifa Tower, Sheikh Zayed Road, Dubai, or send us a message. We\'re here to help you invest in Dubai property.',
             'og_type'     => 'website',
             'og_url'      => get_permalink(),
             'og_image'    => $default_img,
@@ -1174,5 +1174,17 @@ function cabana_filter_document_title($title_parts) {
     return $title_parts;
 }
 add_filter('document_title_parts', 'cabana_filter_document_title', 10, 1);
+
+/**
+ * Redirect all 404 (page not found) requests to the homepage.
+ */
+function cabana_redirect_404_to_homepage() {
+    if ( is_404() ) {
+        wp_redirect( home_url( '/' ), 301 );
+        exit;
+    }
+}
+add_action( 'template_redirect', 'cabana_redirect_404_to_homepage' );
+
 
 

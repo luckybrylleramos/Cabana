@@ -71,7 +71,7 @@ get_header();
                     <div class="vm-icon"><i class="fa fa-eye"></i></div>
                     <h3><?php _e('Our Vision', 'cabana-real-estate'); ?></h3>
                     <blockquote>
-                        <?php _e('"To be the leader of real estate in the Mina region and across the world with a renowned reputation of honesty, integrity, impeccable customer service, helping others, and serving our community."', 'cabana-real-estate'); ?>
+                        <?php _e('"To be the leader of real estate in the MENA region and across the world with a renowned reputation of honesty, integrity, impeccable customer service, helping others, and serving our community."', 'cabana-real-estate'); ?>
                     </blockquote>
                 </div>
                 <div class="vm-card vm-mission">

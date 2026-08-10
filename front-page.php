@@ -36,8 +36,8 @@ get_header();
         <p class="fp-hero__tagline"><?php _e('We Offer the Best Property Prices', 'cabana-real-estate'); ?></p>
         <p class="fp-hero__desc"><?php _e('Your trusted property advisory &amp; development company in Dubai. We specialise in buying, selling, renting, and leasing — helping you find the perfect property at the right price.', 'cabana-real-estate'); ?></p>
         <div class="fp-hero__actions">
-            <a href="<?php echo esc_url(home_url('/about')); ?>" class="fp-hero__btn fp-hero__btn--primary">
-                <?php _e('Read More', 'cabana-real-estate'); ?>
+            <a href="#contact-form" class="fp-hero__btn fp-hero__btn--primary">
+                <?php _e("Let's talk", 'cabana-real-estate'); ?>
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <a href="<?php echo esc_url(home_url('/properties')); ?>" class="fp-hero__btn fp-hero__btn--ghost">
@@ -92,7 +92,7 @@ get_header();
                     endwhile;
                     wp_reset_postdata();
                 else :
-                    echo '<p>' . __('No featured properties found.', 'cabana-real-estate') . '</p>';
+                    echo '<p>' . __('Your Next Property Is Coming Soon', 'cabana-real-estate') . '</p>';
                 endif;
                 ?>
             </div>
@@ -181,7 +181,7 @@ get_header();
                         <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 7h12M6 11h8"/></svg>
                     </div>
                     <h3 class="fp-cap-card__title"><?php _e('Installment Booking', 'cabana-real-estate'); ?></h3>
-                    <p class="fp-cap-card__desc"><?php _e('Under the possession-linked plan, buyers pay a booking amount — typically 10–15% of the purchase price — upfront, with the remainder structured in comfortable installments.', 'cabana-real-estate'); ?></p>
+                    <p class="fp-cap-card__desc"><?php _e('Under the possession-linked plan, buyers pay a booking amount — typically 10–20% of the purchase price — upfront, with the remainder structured in comfortable installments.', 'cabana-real-estate'); ?></p>
                 </div>
 
                 <div class="fp-cap-card fp-cap-card--featured">
@@ -290,7 +290,7 @@ get_header();
     </section>
 
     <!-- Let's Talk Section -->
-    <section class="section lets-talk-section section-enhanced--deep" style="background-color: #f8f9fa;">
+    <section id="contact-form" class="section lets-talk-section section-enhanced--deep" style="background-color: #f8f9fa;">
         <div class="container">
             <div class="section-header">
                 <h2><?php _e("Let's Talk", 'cabana-real-estate'); ?></h2>
@@ -316,7 +316,7 @@ get_header();
                             </div>
                             <div class="contact-text">
                                 <h4><?php _e('Email', 'cabana-real-estate'); ?></h4>
-                                <p><a href="mailto:info@cabana-realestate.com">info@cabanarealestate.com</a></p>
+                                <p><a href="mailto:info@cabana-realestates.com">info@cabanarealestates.com</a></p>
                             </div>
                         </div>
 
@@ -329,7 +329,7 @@ get_header();
                             </div>
                             <div class="contact-text">
                                 <h4><?php _e('Phone', 'cabana-real-estate'); ?></h4>
-                                <p><a href="tel:+971501234567">+971 50 123 4567</a></p>
+                                <p><a href="tel:+971585507715">+971 58 550 7715</a></p>
                             </div>
                         </div>
 
@@ -343,7 +343,7 @@ get_header();
                             </div>
                             <div class="contact-text">
                                 <h4><?php _e('Location', 'cabana-real-estate'); ?></h4>
-                                <p><?php _e('Office #14, Floor 39, The One Tower, Sheikh Zayed Road, Dubai, UAE'); ?></p>
+                                <p><?php _e('Office No. 33 - Penthouse, Latifa Tower, Sheikh Zayed Road, Trade Center First, Dubai, United Arab Emirates'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -351,7 +351,7 @@ get_header();
 
                 <!-- Right Side: Contact Form -->
                 <div class="contact-form-section">
-                    <?php echo do_shortcode('[contact-form-7 id="7ef4ada" title="Contact form 1"]'); ?>
+                    <?php echo do_shortcode('[contact-form-7 id="716db24" title="Home Page"]'); ?>
                 </div>
             </div>
         </div>
